@@ -749,3 +749,9 @@ body[data-route="quote"] .ai-launch{right:24px}
   .flow-eyebrow{margin-bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){.hero-bg-in,.hero-sun .glow,.hero-sun .rays,.hero-sun .ring,.flow-list::after,.fi,.flow-more svg{animation:none}.flow-list::after{opacity:1}}
+
+/* ---------- story: the pinned frame hugs its content, so there is no blank scroll space before or after it ---------- */
+.story{height:230vh}
+.story-pin{top:calc(var(--hh) + env(safe-area-inset-top,0px));height:auto;min-height:0;align-items:flex-start;padding-top:clamp(16px,3vh,32px);padding-bottom:clamp(44px,7vh,72px)}
+.story::after{height:clamp(40px,6vh,64px)}
+@media (max-width:899px){.story{height:240vh}}

@@ -44,8 +44,10 @@
       ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h); drawn = use;
     }
     function progress() {
-      var r = story.getBoundingClientRect(), total = story.offsetHeight - window.innerHeight;
-      return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+      var r = story.getBoundingClientRect(), pin = story.firstElementChild;
+      var stick = pin ? (parseFloat(getComputedStyle(pin).top) || 0) : 0;
+      var total = story.offsetHeight - (pin ? pin.offsetHeight : window.innerHeight);
+      return total > 0 ? clamp((stick - r.top) / total, 0, 1) : 0;
     }
     function tick() {
       running = false;
