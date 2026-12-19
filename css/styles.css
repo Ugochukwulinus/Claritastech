@@ -755,3 +755,13 @@ body[data-route="quote"] .ai-launch{right:24px}
 .story-pin{top:calc(var(--hh) + env(safe-area-inset-top,0px));height:auto;min-height:0;align-items:flex-start;padding-top:clamp(16px,3vh,32px);padding-bottom:clamp(44px,7vh,72px)}
 .story::after{height:clamp(40px,6vh,64px)}
 @media (max-width:899px){.story{height:240vh}}
+
+/* ---------- story on tall screens (phones, and desktop-site mode on phones): the frame fills the screen, so nothing blank shows under it ---------- */
+@media (max-aspect-ratio:1/1){
+  .story{height:270vh}
+  .story-pin{height:calc(100svh - var(--hh) - env(safe-area-inset-top,0px));align-items:stretch;padding-top:clamp(12px,2svh,24px);padding-bottom:clamp(36px,5svh,56px)}
+  .story .wrap.story-grid{display:flex;flex-direction:column;gap:clamp(12px,2svh,20px);height:100%;align-items:stretch;justify-content:center}
+  .story-media{order:-1;flex:1 1 auto;min-height:26svh;max-height:128vw;aspect-ratio:auto;width:100%}
+  .story-media #story-canvas{position:absolute;inset:0;width:100%;height:100%}
+  .story-copy{flex:0 0 auto}
+}
