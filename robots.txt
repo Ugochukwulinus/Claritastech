@@ -1,0 +1,23 @@
+# Claritas Technology Limited. Place at https://www.claritastech.ng/robots.txt
+User-agent: *
+Allow: /
+
+# AI search and assistant crawlers (ChatGPT, Gemini, Claude, Perplexity)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.claritastech.ng/sitemap.xml
