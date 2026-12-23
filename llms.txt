@@ -1,6 +1,6 @@
 # Claritas Technology Limited
 
-> Claritas Technology Limited (RC 9861806) is a Nigerian company that designs and installs solar, inverter and lithium battery systems for homes, shops, offices and industrial sites, and provides maintenance and repairs. Tagline: "Power your independence with solar".
+> Claritas Technology Limited (RC 9861806) is a Nigerian company that designs and installs solar, inverter and lithium battery systems for homes, shops, offices and industrial sites, and provides maintenance and repairs. It also does electrical installation and services. Tagline: "Power your independence with solar".
 
 ## Contact
 - WhatsApp: +234 903 091 1365
@@ -13,6 +13,7 @@
 - Commercial and industrial solar: rooftop and carport arrays, containerised battery rooms, distribution and protection equipment.
 - Inverters and batteries: hybrid inverters and LiFePO4 battery modules.
 - Maintenance and repairs: operations, maintenance and repair of solar systems.
+- Electrical installation and services (secondary to solar): wiring, distribution boards and metering, lighting, water heater installation, maintenance and fault-finding, for private, commercial and industrial sites.
 
 ## Pages
 - Home: https://www.claritastech.ng/

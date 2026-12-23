@@ -62,7 +62,8 @@
   var views = {}; order.forEach(function (id) { views[id] = $('#view-' + id); });
   var navLinks = $$('.main-nav a');
   var current = null, busy = false, pending = null, mainEl = $('#main-content');
-  var pendingTab = null, pendingPreset = null;
+  var pendingTab = null, pendingPreset = null, pendingFocus = null;
+  function focusSection(id) { var t = document.getElementById(id); if (!t) return; var h = t.querySelector('.section-head') || t; /* wait for the page-turn animation to finish, it scales the view and skews measurements */ setTimeout(function () { var hd = document.getElementById('site-header'), off = (hd ? hd.offsetHeight : 70) + 56; /* +28 for the reveal slide-in */ if (window.ClaritasScroll && !reduce) window.ClaritasScroll.toEl(h, off); else window.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + window.scrollY - off)); }, reduce ? 0 : 640); }
 
   function routeFromHash() { var h = location.hash.replace('#', ''); return order.indexOf(h) > -1 ? h : 'home'; }
 
@@ -72,12 +73,12 @@
     var m = META[id]; if (m) { document.title = m[0]; var d = document.querySelector('meta[name="description"]'); if (d) d.setAttribute('content', m[1]); }
   }
   var META = {
-    home: ['Claritas Technology | Solar, inverter and battery installation in Nigeria', 'Claritas Technology Limited (RC 9861806) installs solar, inverter and lithium battery systems for homes, shops and industrial sites in Nigeria. Size your system and request a free quote.'],
+    home: ['Claritas Technology | Solar, inverter and battery installation in Nigeria', 'Claritas Technology Limited (RC 9861806) installs solar, inverter and lithium battery systems for homes, shops and industrial sites in Nigeria, and also does electrical installation. Size your system and request a free quote.'],
     solutions: ['Solar solutions for homes and businesses | Claritas Technology', 'Residential and commercial solar, inverters, lithium batteries, maintenance and repairs from Claritas Technology Limited. Browse the products we install.'],
     calculator: ['Solar load calculator: size your inverter, battery and panels | Claritas Technology', 'Add the appliances you run and get an indicative inverter, battery and solar panel size with estimated backup time. Final sizing is confirmed after a site survey.'],
     projects: ['Solar installation projects and field clips | Claritas Technology', 'Real rooftop, carport, residential, commercial and battery-room installations by Claritas Technology Limited, with short clips from site.'],
     about: ['About Claritas Technology Limited (RC 9861806)', 'Claritas Technology Limited is a registered Nigerian solar installer with four commitments: expert technicians, quality components, guaranteed performance and dedicated support.'],
-    quote: ['Request a free solar quote | Claritas Technology', 'Tell Claritas Technology your location and what you need. The form prepares a WhatsApp message to the team; nothing is sent until you press send.']
+    quote: ['Request a free quote | Claritas Technology', 'Tell Claritas Technology your location and what you need. The form prepares a WhatsApp message to the team; nothing is sent until you press send.']
   };
 
   function afterShow(id) {
@@ -103,6 +104,7 @@
       }
       afterShow(id);
       mainEl.focus({ preventScroll: true });
+      if (pendingFocus) { focusSection(pendingFocus); pendingFocus = null; }
       busy = false;
       if (pending && pending !== current) { var p = pending; pending = null; go(p); } else pending = null;
     }
@@ -119,9 +121,10 @@
     var a = e.target.closest && e.target.closest('[data-route-link]');
     if (!a) return;
     if (a.dataset.tab) pendingTab = a.dataset.tab;
+    if (a.dataset.focus) pendingFocus = a.dataset.focus;
     if (a.dataset.preset || a.dataset.need) pendingPreset = { type: a.dataset.preset, need: a.dataset.need };
     var id = (a.getAttribute('href') || '').replace('#', '');
-    if (id === current) { e.preventDefault(); window.scrollTo({ top: 0 }); if (pendingTab) { selectTab(pendingTab); pendingTab = null; } if (pendingPreset) { applyPreset(pendingPreset); pendingPreset = null; } }
+    if (id === current) { e.preventDefault(); window.scrollTo({ top: 0 }); if (pendingFocus) { focusSection(pendingFocus); pendingFocus = null; } if (pendingTab) { selectTab(pendingTab); pendingTab = null; } if (pendingPreset) { applyPreset(pendingPreset); pendingPreset = null; } }
   });
 
   /* ---------- tilt ---------- */
@@ -355,7 +358,11 @@
   var form = $('#quote-form'), resultBox = $('#quote-result'), preview = $('#msg-preview'), attachWrap = $('#attach-wrap'), attach = $('#q-attach');
   function applyPreset(p) {
     if (p.type) { var r = $('input[name=type][value="' + p.type + '"]'); if (r) r.checked = true; }
-    if (p.need) { $$('input[name=need]').forEach(function (c) { c.checked = (c.value === p.need); }); }
+    if (p.need) {
+      var legacy = { 'Maintenance or repair': 'Solar maintenance or repair' };
+      var want = legacy[p.need] || p.need, sel = $('#q-need');
+      if (sel && $$('option', sel).some(function (o) { return o.value === want; })) { sel.value = want; setErr('need', ''); }
+    }
   }
   window.addEventListener('claritas:route', function (e) {
     if (e.detail !== 'quote') return;
@@ -369,17 +376,19 @@
     return !msg;
   }
   var waLink = $('#wa-link');
+  $('#q-need').addEventListener('change', function () { setErr('need', ''); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('#q-name').value.trim(), phone = $('#q-phone').value.trim(), loc = $('#q-loc').value.trim(), msg = $('#q-msg').value.trim();
     var ok = setErr('name', name.length < 2 ? 'Enter your name so we know who to ask for.' : '');
     ok = setErr('phone', phone.replace(/\D/g, '').length < 7 ? 'Enter a phone number we can reach, with at least 7 digits.' : '') && ok;
     ok = setErr('loc', loc.length < 2 ? 'Tell us the area and city of the site.' : '') && ok;
+    var need = $('#q-need').value;
+    ok = setErr('need', need ? '' : 'Choose the service you need so we can route your request.') && ok;
     if (!ok) { var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
     var type = (form.querySelector('input[name=type]:checked') || {}).value || '';
-    var needs = $$('input[name=need]:checked').map(function (c) { return c.value; });
     var lines = ['Hello Claritas, I would like a free quote.', '', 'Name: ' + name, 'Phone: ' + phone, 'Location: ' + loc, 'Property: ' + type];
-    if (needs.length) lines.push('Needs: ' + needs.join(', '));
+    lines.push('Service needed: ' + need);
     if (msg) lines.push('Notes: ' + msg);
     var s = window.ClaritasCalc && window.ClaritasCalc.summary();
     if (s && attach.checked) lines.push('', 'My calculator estimate: ' + s);
