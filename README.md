@@ -6,11 +6,11 @@ No build step. Open `index.html`, or serve the folder with any static host (GitH
 - `index.html`: page structure, theme tokens, structured data (JSON-LD) and FAQ
 - `css/styles.css`, `js/*.js`: styles and behaviour (router, calculator, story scroll, touch panel, product cards)
 - `img/`, `vid/`, `seq/`, `logo/`: Claritas photos, clips, story frames and logo
-- `robots.txt`, `sitemap.xml`, `llms.txt`: put these at the domain root when deploying to claritastech.ng
+- `robots.txt`, `sitemap.xml`, `llms.txt`: put these at the domain root when deploying to claritastechnology.com.ng
 
 Fonts load from Google Fonts. Contact: WhatsApp +234 903 091 1365, phone +234 902 927 5570.
 
-## Deploying to claritastech.ng (read this first)
+## Deploying to claritastechnology.com.ng (read this first)
 
 `index.html` in this folder is written for the Claude artifact host, which adds the page wrapper (doctype, lang, charset) itself. For a real host, build the deployable copy:
 

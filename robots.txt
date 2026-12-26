@@ -1,4 +1,4 @@
-# Claritas Technology Limited. Place at https://www.claritastech.ng/robots.txt
+# Claritas Technology Limited. Place at https://claritastechnology.com.ng/robots.txt
 User-agent: *
 Allow: /
 
@@ -20,4 +20,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://www.claritastech.ng/sitemap.xml
+Sitemap: https://claritastechnology.com.ng/sitemap.xml

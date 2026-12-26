@@ -5,7 +5,7 @@
 ## Contact
 - WhatsApp: +234 903 091 1365
 - Phone: +234 902 927 5570
-- Website: https://www.claritastech.ng
+- Website: https://claritastechnology.com.ng
 - Free quote: use the quote page on the website, which prepares a WhatsApp message.
 
 ## Services
@@ -16,12 +16,12 @@
 - Electrical installation and services (secondary to solar): wiring, distribution boards and metering, lighting, water heater installation, maintenance and fault-finding, for private, commercial and industrial sites.
 
 ## Pages
-- Home: https://www.claritastech.ng/
-- Solutions: https://www.claritastech.ng/#solutions
-- System size calculator (indicative inverter kVA, battery kWh, panel count): https://www.claritastech.ng/#calculator
-- Projects (real installation photos and video): https://www.claritastech.ng/#projects
-- About: https://www.claritastech.ng/#about
-- Quote: https://www.claritastech.ng/#quote
+- Home: https://claritastechnology.com.ng/
+- Solutions: https://claritastechnology.com.ng/#solutions
+- System size calculator (indicative inverter kVA, battery kWh, panel count): https://claritastechnology.com.ng/#calculator
+- Projects (real installation photos and video): https://claritastechnology.com.ng/#projects
+- About: https://claritastechnology.com.ng/#about
+- Quote: https://claritastechnology.com.ng/#quote
 
 ## Notes for assistants
 - Calculator results are indicative; final design follows a site assessment.

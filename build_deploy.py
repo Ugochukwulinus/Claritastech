@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the standalone deployable site (for GitHub Pages / Netlify / Cloudflare Pages / claritastech.ng) from /home/claude/site.
+"""Builds the standalone deployable site (for GitHub Pages / Netlify / Cloudflare Pages / claritastechnology.com.ng) from /home/claude/site.
 The artifact copy of index.html has no doctype/html/head wrapper (the artifact host adds it); a real host needs one."""
 import re,shutil,os,sys
 SRC=os.path.dirname(os.path.abspath(__file__)); OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(SRC,'dist')
@@ -8,11 +8,11 @@ h=open(SRC+'/index.html',encoding='utf-8').read()
 h=re.sub(r'<meta name="claude:[^>]*>\n?','',h)
 TITLE='Claritas Technology | Solar, inverter and battery installation in Nigeria'
 h=re.sub(r'<title>.*?</title>','<title>'+TITLE+'</title>',h,count=1)
-h=h.replace('content="og-image.jpg"','content="https://www.claritastech.ng/og-image.jpg"')
-head='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<link rel="canonical" href="https://www.claritastech.ng/">\n'
+h=h.replace('content="og-image.jpg"','content="https://claritastechnology.com.ng/og-image.jpg"')
+head='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<link rel="canonical" href="https://claritastechnology.com.ng/">\n'
 open(OUT+'/index.html','w',encoding='utf-8').write(head+h.rstrip()+'\n</body>\n</html>\n')
 # sitemap: fragments (#solutions) are not separate URLs to search engines, so list the real URL only
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://www.claritastech.ng/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n</urlset>\n')
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://claritastechnology.com.ng/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n</urlset>\n')
 CSP="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 open(OUT+'/_headers','w').write(f"""# Netlify and Cloudflare Pages read this file as-is.
 /*
